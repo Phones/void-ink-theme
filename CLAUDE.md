@@ -2,6 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## REGRA OBRIGATÓRIA: git
+**Nunca faça commit, push, merge, tag ou release sem que o usuário mande explicitamente naquela mensagem.** Se ele não falar, não faça, de jeito nenhum: nem "para adiantar", nem porque terminou uma tarefa, nem porque um commit anterior foi autorizado. Cada autorização vale só para aquela ação. Na dúvida, pergunte.
+
 ## O que é
 **Void Ink**: um tema CSS para Obsidian (escuro + claro), publicado na loja da comunidade. Não tem build, nem dependências, nem testes. O produto é só `theme.css` + `manifest.json`. O usuário é brasileiro: comentários do CSS e README ficam em **português**.
 
@@ -39,7 +42,7 @@ A prévia é uma imitação (`tools/preview/mock.css` simula o layout do Obsidia
 
 **Publicação:** feita pelo diretório community.obsidian.md, que lê o `manifest.json` da branch padrão e baixa os arquivos do release. O screenshot da loja é `screenshot.png`, e os modos suportados são Dark e Light. Antes de publicar, confira as regras atuais em https://docs.obsidian.md/themes/app-themes/submit-theme.
 
-**Release:** suba `version` em `manifest.json` e acrescente a entrada em `versions.json` (`versão do tema → minAppVersion`). Depois `git tag X.Y.Z && git push origin X.Y.Z`, com a tag **sem `v`**. `.github/workflows/release.yml` confere se a tag bate com o manifest e cria um release **rascunho** com `theme.css` e `manifest.json`. Não faça commit, push, tag ou release sem o usuário pedir.
+**Release:** suba `version` em `manifest.json` e acrescente a entrada em `versions.json` (`versão do tema → minAppVersion`). Depois `git tag X.Y.Z && git push origin X.Y.Z`, com a tag **sem `v`**. `.github/workflows/release.yml` confere se a tag bate com o manifest e cria um release **rascunho** com `theme.css` e `manifest.json`. Tag e release só quando o usuário mandar (veja a regra de git no topo).
 
 ## Arquitetura do `theme.css`
 Ordem: cabeçalho → bloco `/* @settings */` (Style Settings, `id: void-ink`) → 1. ícones → 2. paleta escura → 3. paleta clara → 4. árvore de arquivos → 5. atmosfera.
