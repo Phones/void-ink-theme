@@ -1,0 +1,27 @@
+/* Imitação mínima da interface do Obsidian, só para a prévia. Não faz parte do tema. */
+body{margin:0;background:#000;font-family:Inter,system-ui,sans-serif;--font-monospace:ui-monospace,Menlo,monospace;display:flex;flex-direction:column;gap:2px}
+.app{--interactive-accent:hsl(var(--accent-h),var(--accent-s),var(--accent-l));--text-accent:var(--interactive-accent);display:flex;height:620px;color:var(--text-normal);font-size:13.5px}
+.side{width:280px;background:var(--background-secondary);border-right:1px solid var(--background-modifier-border);padding:10px 8px;box-sizing:border-box}
+.vault{color:var(--text-muted);font-size:12px;font-weight:600;padding:4px 8px 10px;letter-spacing:.06em;text-transform:uppercase}
+.tree-item-self{display:flex;align-items:center;position:relative;padding:3px 8px;margin-bottom:1px;color:var(--text-muted);cursor:pointer}
+.tree-item-self:hover{background:var(--background-modifier-hover);color:var(--text-normal)}
+.chev{position:absolute;margin-left:-14px;color:var(--text-faint);font-size:12px;width:10px}
+.nav-folder-title{color:var(--text-normal)}
+.nav-folder-children{border-left:1px solid var(--nav-indentation-guide-color);margin-left:22px}
+.nav-folder-children .tree-item-self{padding-left:14px!important}
+.nav-folder-children .nav-folder-children{margin-left:20px}
+.main{flex:1;display:flex;flex-direction:column;background:var(--background-primary);position:relative}
+.tabs{display:flex;background:var(--tab-container-background);padding:6px 8px 0;gap:4px;border-bottom:1px solid var(--background-modifier-border)}
+.workspace-tab-header{padding:6px 14px;color:var(--text-muted);border-radius:6px 6px 0 0;font-size:12.5px}
+.workspace-tab-header.is-active{background:var(--background-primary);color:var(--text-normal)}
+.markdown-rendered{padding:18px 48px;max-width:540px;line-height:1.6}
+.markdown-rendered h1{color:var(--h1-color);font-size:2em;margin:.2em 0 .3em}
+.markdown-rendered h2{color:var(--h2-color);font-size:1.45em;margin:.8em 0 .2em}
+.markdown-rendered h3{color:var(--h3-color);font-size:1.2em}
+.markdown-rendered blockquote{margin:1em 0;border-left:3px solid var(--blockquote-border-color);padding-left:14px;color:var(--text-muted)}
+.internal-link{color:var(--text-accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--text-accent) 40%,transparent)}
+.tag{background:var(--voidink-glow-soft);color:var(--text-accent);padding:1px 8px;border-radius:99px;font-size:.9em}
+code{background:var(--code-background);padding:2px 5px;border-radius:4px;font-family:var(--font-monospace);font-size:.88em;color:var(--voidink-c-code)}
+strong{color:var(--h2-color)}
+.empty{position:absolute;right:24px;bottom:24px;width:230px;padding:22px 0 18px;border:1px dashed var(--background-modifier-border);border-radius:10px;text-align:center;background:var(--background-primary)}
+.empty .t{color:var(--text-muted);font-size:14px} .empty .a{color:var(--text-accent);font-size:12.5px;margin-top:6px}

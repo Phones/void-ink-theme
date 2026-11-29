@@ -1,0 +1,23 @@
+# Prévia gerada por tools/preview/gen.py (regenerável)
+tools/preview/preview.html
+tools/preview/store.html
+
+# Python (ferramentas de prévia)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Configuração local do sandbox ai-jail
+.ai-jail
+
+# Vault de teste do Obsidian, caso seja criado dentro do repositório
+.obsidian/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
