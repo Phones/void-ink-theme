@@ -152,21 +152,23 @@ body {
   --h5-color: #b8aed2;
   --h6-color: #a99dc7;
 
-  /* cores por tipo */
-  --voidink-c-folder: #6c6977;
-  --voidink-c-folder-open: #a9a5b6;
+  /* pastas em lilás (ícone e nome); tipos em cores frias, que combinam com o violeta */
+  --voidink-c-folder: #6b6290;
+  --voidink-c-folder-open: #a78bfa;
+  --voidink-c-folder-name: #a99bd9;
+  --voidink-c-folder-name-open: #c4b5fd;
   --voidink-c-file: #7a7784;
   --voidink-c-note: #8f8c99;
   --voidink-c-draw: #e879f9;
   --voidink-c-canvas: #60a5fa;
   --voidink-c-base: #22d3ee;
-  --voidink-c-pdf: #f87171;
-  --voidink-c-image: #34d399;
-  --voidink-c-audio: #f472b6;
-  --voidink-c-video: #fb923c;
-  --voidink-c-code: #facc15;
-  --voidink-c-data: #fbbf24;
-  --voidink-c-table: #4ade80;
+  --voidink-c-pdf: #f0abfc;
+  --voidink-c-image: #5eead4;
+  --voidink-c-audio: #c084fc;
+  --voidink-c-video: #818cf8;
+  --voidink-c-code: #67e8f9;
+  --voidink-c-data: #7dd3fc;
+  --voidink-c-table: #6ee7b7;
   --voidink-c-doc: #93c5fd;
   --voidink-c-archive: #94a3b8;
   --voidink-c-special: #c4b5fd;
@@ -249,20 +251,22 @@ body {
   --h5-color: #554978;
   --h6-color: #64578a;
 
-  --voidink-c-folder: #8b8896;
-  --voidink-c-folder-open: #5e5b6a;
+  --voidink-c-folder: #8a80ad;
+  --voidink-c-folder-open: #6d4fd8;
+  --voidink-c-folder-name: #5f4e9c;
+  --voidink-c-folder-name-open: #5b3fd0;
   --voidink-c-file: #7a7784;
   --voidink-c-note: #6b6878;
   --voidink-c-draw: #c026d3;
   --voidink-c-canvas: #2563eb;
   --voidink-c-base: #0891b2;
-  --voidink-c-pdf: #dc2626;
-  --voidink-c-image: #059669;
-  --voidink-c-audio: #db2777;
-  --voidink-c-video: #ea580c;
-  --voidink-c-code: #b45309;
-  --voidink-c-data: #c2410c;
-  --voidink-c-table: #16a34a;
+  --voidink-c-pdf: #a21caf;
+  --voidink-c-image: #0d9488;
+  --voidink-c-audio: #9333ea;
+  --voidink-c-video: #4f46e5;
+  --voidink-c-code: #0e7490;
+  --voidink-c-data: #0369a1;
+  --voidink-c-table: #059669;
   --voidink-c-doc: #3b82f6;
   --voidink-c-archive: #64748b;
   --voidink-c-special: #7c3aed;
@@ -343,6 +347,15 @@ body {
 .nav-folder:not(.is-collapsed) > .nav-folder-title {
   --voidink-icon: var(--voidink-i-folder-open);
   --voidink-icon-color: var(--voidink-c-folder-open);
+}
+
+/* Nome da pasta em lilás (tom próprio, mais legível que o do ícone).
+   Fica no -content para não brigar com a cor de hover do Obsidian. */
+.nav-folder-title-content {
+  color: var(--voidink-c-folder-name);
+}
+.nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content {
+  color: var(--voidink-c-folder-name-open);
 }
 
 /* Pastas especiais (pelo nome, em qualquer nível) */

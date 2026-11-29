@@ -21,3 +21,6 @@ Thumbs.db
 *~
 .idea/
 .vscode/
+
+# Pasta de arquivos para testar o tema no Obsidian (mover para um vault)
+Teste Void Ink/
