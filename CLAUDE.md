@@ -61,7 +61,7 @@ Ordem: cabeçalho → bloco `/* @settings */` (Style Settings, `id: void-ink`) �
 
 **Neutro × Modo violeta:**
 - O padrão é neutro: fundo quase preto e notas em cinza, com o violeta nos destaques. O usuário achou o visual original "roxo demais".
-- As pastas têm ícone **e** nome em lilás. O nome usa `--voidink-c-folder-name(-open)`, um tom mais legível que o do ícone.
+- Só o **ícone** das pastas é lilás; o nome fica na cor normal do texto (o usuário testou o nome em lilás e preferiu sem).
 - As cores por tipo usam só **cores frias** (paleta "Frio"), porque o usuário achou que verde, laranja, amarelo e vermelho vivos não combinavam com o tema. Não reintroduza cores quentes.
 - O visual original existe como opção `voidink-violet`. Os blocos `.theme-dark.voidink-violet` e `.theme-light.voidink-violet` sobrescrevem só as variáveis que mudam.
 - O destaque do item ativo usa `--voidink-active-color`, definido no `.nav-file-title`: é a cor de destaque no neutro e a cor do tipo no modo violeta.

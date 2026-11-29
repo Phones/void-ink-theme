@@ -152,11 +152,9 @@ body {
   --h5-color: #b8aed2;
   --h6-color: #a99dc7;
 
-  /* pastas em lilás (ícone e nome); tipos em cores frias, que combinam com o violeta */
+  /* ícone das pastas em lilás (o nome fica na cor do texto); tipos em cores frias, que combinam com o violeta */
   --voidink-c-folder: #6b6290;
   --voidink-c-folder-open: #a78bfa;
-  --voidink-c-folder-name: #a99bd9;
-  --voidink-c-folder-name-open: #c4b5fd;
   --voidink-c-file: #7a7784;
   --voidink-c-note: #8f8c99;
   --voidink-c-draw: #e879f9;
@@ -253,8 +251,6 @@ body {
 
   --voidink-c-folder: #8a80ad;
   --voidink-c-folder-open: #6d4fd8;
-  --voidink-c-folder-name: #5f4e9c;
-  --voidink-c-folder-name-open: #5b3fd0;
   --voidink-c-file: #7a7784;
   --voidink-c-note: #6b6878;
   --voidink-c-draw: #c026d3;
@@ -347,15 +343,6 @@ body {
 .nav-folder:not(.is-collapsed) > .nav-folder-title {
   --voidink-icon: var(--voidink-i-folder-open);
   --voidink-icon-color: var(--voidink-c-folder-open);
-}
-
-/* Nome da pasta em lilás (tom próprio, mais legível que o do ícone).
-   Fica no -content para não brigar com a cor de hover do Obsidian. */
-.nav-folder-title-content {
-  color: var(--voidink-c-folder-name);
-}
-.nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content {
-  color: var(--voidink-c-folder-name-open);
 }
 
 /* Pastas especiais (pelo nome, em qualquer nível) */
