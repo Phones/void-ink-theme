@@ -34,7 +34,7 @@
 | Ícones monocromáticos | Ícones e etiquetas na mesma cor neutra |
 | Esconder ícones | Remove os ícones da árvore |
 | Tamanho dos ícones | De 12 a 20 px |
-| Modo violeta | Fundo com toque violeta e notas, pastas e títulos em violeta (o visual original) |
+| Modo violeta | Fundo com toque violeta e notas e títulos em violeta (o visual original) |
 | Desligar brilhos | Tira o glow dos títulos e do item ativo, e o buraco negro da aba vazia |
 
 ## Personalizar com um snippet

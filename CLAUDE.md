@@ -4,6 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## REGRA OBRIGATÓRIA: git
 **Nunca faça commit, push, merge, tag ou release sem que o usuário mande explicitamente naquela mensagem.** Se ele não falar, não faça, de jeito nenhum: nem "para adiantar", nem porque terminou uma tarefa, nem porque um commit anterior foi autorizado. Cada autorização vale só para aquela ação. Na dúvida, pergunte.
+- Branches em **inglês**, com prefixo de tipo: `feat/`, `fix/`, `hotfix/`, `docs/`… (ex.: `feat/neutral-palette`). As mensagens de commit ficam em português.
+
+## Sandbox
+O Claude roda dentro do sandbox ai-jail e **não enxerga os vaults do usuário** (ex.: `~/Documentos`). Nada fora do repositório deve ser presumido a partir do que aparece no sandbox:
+- Pergunte qual vault, caminho ou app usar; a escolha é sempre do usuário.
+- Comandos que ele vai rodar no próprio terminal devem ter caminhos absolutos exatos. Nunca use placeholders como `<VAULT>`, porque ele pode colar o comando como está.
+- Para testar no Obsidian real, gere os arquivos dentro do repo (ex.: a pasta `Teste Void Ink/`, ignorada pelo git, com arquivos de vários tipos) e passe o comando exato para ele mover a pasta para o vault.
 
 ## O que é
 **Void Ink**: um tema CSS para Obsidian (escuro + claro), publicado na loja da comunidade. Não tem build, nem dependências, nem testes. O produto é só `theme.css` + `manifest.json`. O usuário é brasileiro: comentários do CSS e README ficam em **português**.
@@ -34,7 +41,7 @@ python3 tools/preview/gen.py theme.css          # → tools/preview/preview.html
 python3 -m venv <scratch>/venv && <scratch>/venv/bin/pip install playwright
 CHROME_PATH=/usr/bin/google-chrome <scratch>/venv/bin/python tools/preview/shot.py
 ```
-Para testar uma opção do Style Settings na prévia, adicione a classe ao `<body>` (ex.: `voidink-mono-icons`) ou defina `--voidink-icon-size` via playwright `page.evaluate`.
+Para testar uma opção do Style Settings na prévia, adicione a classe ao `<body>` (ex.: `voidink-mono-icons`) ou defina `--voidink-icon-size` via playwright `page.evaluate`. Na prévia, `theme-dark`/`theme-light` ficam num `<div class="app">`, e não no `<body>` como no Obsidian. Por isso o `voidink-violet` precisa ir **nos dois** (`<body>` e `.app`), senão a paleta violeta (`.theme-dark.voidink-violet`) não aplica e a prévia mostra uma mistura dos modos.
 A prévia é uma imitação (`tools/preview/mock.css` simula o layout do Obsidian). O teste final é sempre no Obsidian real:
 1. Coloque `theme.css` e `manifest.json` em `.obsidian/themes/Void Ink/` do vault de teste. O nome da pasta precisa ser igual ao `name` do manifest; um symlink para o repo também funciona.
 2. Escolha o tema em Configurações → Aparência → Temas.
@@ -52,7 +59,7 @@ Ordem: cabeçalho → bloco `/* @settings */` (Style Settings, `id: void-ink`) �
 - As cores por tipo ficam em `--voidink-c-<nome>`, definidas separadamente em `.theme-dark` e `.theme-light`.
 - O ícone é desenhado no `::before` de `.nav-file-title-content` / `.nav-folder-title-content`, com `background-color: var(--voidink-icon-color)` e `mask: var(--voidink-icon)`. Ele fica no `*-title-content`, e não no `*-title`, porque o chevron ocupa a área de recuo.
 - As regras por tipo **só trocam duas variáveis** (`--voidink-icon` e `--voidink-icon-color`) no `.nav-file-title` / `.nav-folder-title`. Etiqueta, gradiente do item ativo e drop-shadow herdam dessas variáveis. Para adicionar um tipo, basta criar uma regra que define essas duas variáveis.
-- Os tipos são detectados por `[data-path$=".ext" i]`. As pastas especiais usam `[data-path="Nome" i], [data-path$="/Nome" i]`; nunca use `$="Nome"` sozinho, porque pegaria "MeusNome".
+- Os tipos são detectados por `[data-path$=".ext" i]`. Uma extensão fora das listas fica com o ícone genérico (`file`), mas ainda ganha a etiqueta. As pastas especiais usam `[data-path="Nome" i], [data-path$="/Nome" i]`; nunca use `$="Nome"` sozinho, porque pegaria "MeusNome".
 - As regras de tipo têm a mesma especificidade (`:is()` herda a do argumento), então **a ordem importa**: `.excalidraw.md` vem depois de `.md` para vencer.
 
 **Etiquetas:**

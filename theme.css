@@ -63,7 +63,7 @@ settings:
   -
     id: voidink-violet
     title: Modo violeta
-    description: Fundo com toque violeta e notas, pastas e títulos em violeta (o visual original). Desligado, o tema fica neutro e o violeta aparece só nos destaques
+    description: Fundo com toque violeta e notas e títulos em violeta (o visual original). Desligado, o tema fica neutro e o violeta aparece só nos destaques
     type: class-toggle
     default: false
   -
@@ -108,7 +108,7 @@ body {
 
 /* --------------------------------------------------------------------------
    2. Paleta — escuro (o vazio)
-   Padrão neutro: fundo quase preto, notas e pastas em cinza.
+   Padrão neutro: fundo quase preto e notas em cinza; só o ícone das pastas é lilás.
    O violeta aparece só nos destaques (links, tags, item ativo, citações).
    -------------------------------------------------------------------------- */
 .theme-dark {
@@ -172,7 +172,7 @@ body {
   --voidink-c-special: #c4b5fd;
 }
 
-/* Modo violeta (opção): fundo com toque violeta, notas, pastas e títulos violeta */
+/* Modo violeta (opção): fundo com toque violeta, notas e títulos violeta */
 .theme-dark.voidink-violet {
   --voidink-h1-glow: 0 0 22px var(--voidink-glow);
   --voidink-h2-glow: 0 0 16px var(--voidink-glow-soft);
@@ -201,8 +201,6 @@ body {
   --h5-color: #9f8ae6;
   --h6-color: #8d79d4;
 
-  --voidink-c-folder: #6b6290;
-  --voidink-c-folder-open: #a78bfa;
   --voidink-c-file: #8a85a0;
   --voidink-c-note: #a78bfa;
 }
@@ -217,6 +215,9 @@ body {
 
   --voidink-glow: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.25);
   --voidink-glow-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.10);
+  /* no claro os títulos não brilham (vale também para o modo violeta) */
+  --voidink-h1-glow: none;
+  --voidink-h2-glow: none;
 
   --background-primary: #fbfbfc;
   --background-primary-alt: #f4f4f6;
@@ -293,8 +294,6 @@ body {
   --h5-color: #6a4fc0;
   --h6-color: #7a62c8;
 
-  --voidink-c-folder: #8a80ad;
-  --voidink-c-folder-open: #6d4fd8;
   --voidink-c-file: #7a7590;
   --voidink-c-note: #6d4fd8;
 }
@@ -391,6 +390,8 @@ body {
   --voidink-icon: var(--voidink-i-file);
   --voidink-icon-color: var(--voidink-c-file);
   --voidink-md-badge: "md";
+  /* cor do destaque do item ativo (o modo violeta troca pela cor do tipo) */
+  --voidink-active-color: var(--interactive-accent);
 }
 
 .nav-file-title[data-path$=".md" i] {
@@ -502,12 +503,8 @@ body {
 .nav-file-title {
   border-radius: 6px;
 }
-/* Cor do destaque do item ativo: a cor de destaque (padrão) ou
-   a cor do tipo do arquivo (modo violeta). Precisa ficar no
-   .nav-file-title para enxergar o --voidink-icon-color de cada tipo. */
-.nav-file-title {
-  --voidink-active-color: var(--interactive-accent);
-}
+/* No modo violeta o destaque usa a cor do tipo do arquivo. Precisa ficar
+   no .nav-file-title para enxergar o --voidink-icon-color de cada tipo. */
 body.voidink-violet .nav-file-title {
   --voidink-active-color: var(--voidink-icon-color);
 }
@@ -523,7 +520,7 @@ body.voidink-violet .nav-file-title {
   box-shadow: inset 2px 0 0 var(--voidink-active-color);
 }
 .nav-file-title.is-active .nav-file-title-content::before {
-  filter: drop-shadow(0 0 4px var(--voidink-icon-color));
+  filter: drop-shadow(0 0 4px var(--voidink-active-color));
 }
 
 /* linhas-guia mais sutis */
@@ -544,6 +541,10 @@ body.voidink-hide-icons .nav-file-title-content::before {
 body.voidink-mono-icons .nav-files-container .nav-file-title,
 body.voidink-mono-icons .nav-files-container .nav-folder-title {
   --voidink-icon-color: var(--text-muted);
+}
+/* com ícones cinza, o item ativo do modo violeta volta para a cor de destaque */
+body.voidink-violet.voidink-mono-icons .nav-file-title {
+  --voidink-active-color: var(--interactive-accent);
 }
 
 /* --------------------------------------------------------------------------
