@@ -11,7 +11,7 @@
   `Daily`/`Journal`/`Diário`, `Archive`/`Arquivo`, `Void`/`Void Ink`
 - **Ícone e cor por tipo de arquivo**: notas, Excalidraw, Canvas, Bases, PDF, imagens, áudio, vídeo, código, dados (JSON/YAML), planilhas, documentos e arquivos compactados
 - **Etiqueta com a extensão** ao lado do nome, inclusive `md` nas notas (e `draw` no Excalidraw)
-- Item ativo destacado na cor do tipo
+- Visual **neutro** por padrão: notas e pastas em cinza, com o violeta só nos destaques (links, tags, item ativo, citações). Quem preferir tudo violeta pode ligar o **Modo violeta**
 - Títulos com brilho suave, linha horizontal que some nas pontas e um pequeno **buraco negro** na aba vazia
 - Modo **escuro** e **claro**
 - Respeita a cor de destaque escolhida em Configurações → Aparência
@@ -34,6 +34,7 @@
 | Ícones monocromáticos | Ícones e etiquetas na mesma cor neutra |
 | Esconder ícones | Remove os ícones da árvore |
 | Tamanho dos ícones | De 12 a 20 px |
+| Modo violeta | Fundo com toque violeta e notas, pastas e títulos em violeta (o visual original) |
 | Desligar brilhos | Tira o glow dos títulos e do item ativo, e o buraco negro da aba vazia |
 
 ## Personalizar com um snippet

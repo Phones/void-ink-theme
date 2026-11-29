@@ -56,6 +56,13 @@ Ordem: cabeçalho → bloco `/* @settings */` (Style Settings, `id: void-ink`) �
 - Os arquivos não-md usam a `.nav-file-tag` nativa do Obsidian, restilizada.
 - As notas `.md` não têm etiqueta nativa. Ela é criada no `.nav-file-title[data-path$=".md" i]::after` com `content: var(--voidink-md-badge)` (o Excalidraw troca esse conteúdo para `"draw"`).
 
+**Neutro × Modo violeta:**
+- O padrão é neutro: fundo quase preto, notas e pastas em cinza, e o violeta só nos destaques. O usuário achou o visual original "roxo demais".
+- O visual original existe como opção `voidink-violet`. Os blocos `.theme-dark.voidink-violet` e `.theme-light.voidink-violet` sobrescrevem só as variáveis que mudam.
+- O destaque do item ativo usa `--voidink-active-color`, definido no `.nav-file-title`: é a cor de destaque no neutro e a cor do tipo no modo violeta.
+- O brilho dos títulos vem de `--voidink-h1-glow` e `--voidink-h2-glow`.
+- Toda cor nova de fundo, texto, nota ou pasta precisa de valor nas quatro combinações (escuro/claro × neutro/violeta).
+
 **Style Settings:**
 - Os `class-toggle` viram classes no `<body>`, e as regras ficam no fim de cada seção como `body.voidink-<opção> …`. A especificidade maior de `body.` garante que vençam as regras de tipo.
 - O slider define `--voidink-icon-size`.

@@ -61,6 +61,12 @@ settings:
     level: 2
     collapsed: false
   -
+    id: voidink-violet
+    title: Modo violeta
+    description: Fundo com toque violeta e notas, pastas e títulos em violeta (o visual original). Desligado, o tema fica neutro e o violeta aparece só nos destaques
+    type: class-toggle
+    default: false
+  -
     id: voidink-no-glow
     title: Desligar brilhos
     description: Remove o glow de títulos, item ativo e o "buraco negro" da aba vazia
@@ -102,6 +108,8 @@ body {
 
 /* --------------------------------------------------------------------------
    2. Paleta — escuro (o vazio)
+   Padrão neutro: fundo quase preto, notas e pastas em cinza.
+   O violeta aparece só nos destaques (links, tags, item ativo, citações).
    -------------------------------------------------------------------------- */
 .theme-dark {
   --accent-h: 262;
@@ -110,43 +118,45 @@ body {
 
   --voidink-glow: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.45);
   --voidink-glow-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.14);
+  --voidink-h1-glow: 0 0 18px var(--voidink-glow-soft);
+  --voidink-h2-glow: none;
 
-  --background-primary: #0c0b12;
-  --background-primary-alt: #110f19;
-  --background-secondary: #08070d;
-  --background-secondary-alt: #050409;
-  --background-modifier-border: #1e1b2a;
-  --background-modifier-border-hover: #2c2840;
+  --background-primary: #0d0d10;
+  --background-primary-alt: #121216;
+  --background-secondary: #09090b;
+  --background-secondary-alt: #060608;
+  --background-modifier-border: #1f1e25;
+  --background-modifier-border-hover: #2c2b34;
   --background-modifier-border-focus: hsl(var(--accent-h), 60%, 45%);
-  --background-modifier-hover: hsla(var(--accent-h), 80%, 70%, 0.07);
-  --background-modifier-active-hover: hsla(var(--accent-h), 80%, 70%, 0.14);
-  --background-modifier-form-field: #0f0d17;
+  --background-modifier-hover: hsla(var(--accent-h), 20%, 80%, 0.06);
+  --background-modifier-active-hover: hsla(var(--accent-h), 40%, 75%, 0.12);
+  --background-modifier-form-field: #101013;
 
-  --text-normal: #dcd8ea;
-  --text-muted: #918ba8;
-  --text-faint: #5b566f;
+  --text-normal: #dddbe3;
+  --text-muted: #8f8c99;
+  --text-faint: #5a5862;
   --text-selection: hsla(var(--accent-h), 80%, 65%, 0.28);
 
   --titlebar-background: var(--background-secondary-alt);
   --titlebar-background-focused: var(--background-secondary-alt);
   --ribbon-background: var(--background-secondary-alt);
   --tab-container-background: var(--background-secondary);
-  --code-background: #110f1a;
+  --code-background: #131317;
   --blockquote-border-color: hsl(var(--accent-h), 55%, 50%);
-  --hr-color: #26223a;
+  --hr-color: #25242c;
 
-  --h1-color: #f1edff;
-  --h2-color: #d9cdff;
-  --h3-color: #c4b3fb;
-  --h4-color: #b19df5;
-  --h5-color: #9f8ae6;
-  --h6-color: #8d79d4;
+  --h1-color: #f3f2f6;
+  --h2-color: #e6e3ee;
+  --h3-color: #d6d0e6;
+  --h4-color: #c7bfdc;
+  --h5-color: #b8aed2;
+  --h6-color: #a99dc7;
 
   /* cores por tipo */
-  --voidink-c-folder: #6b6290;
-  --voidink-c-folder-open: #a78bfa;
-  --voidink-c-file: #8a85a0;
-  --voidink-c-note: #a78bfa;
+  --voidink-c-folder: #6c6977;
+  --voidink-c-folder-open: #a9a5b6;
+  --voidink-c-file: #7a7784;
+  --voidink-c-note: #8f8c99;
   --voidink-c-draw: #e879f9;
   --voidink-c-canvas: #60a5fa;
   --voidink-c-base: #22d3ee;
@@ -162,6 +172,41 @@ body {
   --voidink-c-special: #c4b5fd;
 }
 
+/* Modo violeta (opção): fundo com toque violeta, notas, pastas e títulos violeta */
+.theme-dark.voidink-violet {
+  --voidink-h1-glow: 0 0 22px var(--voidink-glow);
+  --voidink-h2-glow: 0 0 16px var(--voidink-glow-soft);
+
+  --background-primary: #0c0b12;
+  --background-primary-alt: #110f19;
+  --background-secondary: #08070d;
+  --background-secondary-alt: #050409;
+  --background-modifier-border: #1e1b2a;
+  --background-modifier-border-hover: #2c2840;
+  --background-modifier-hover: hsla(var(--accent-h), 80%, 70%, 0.07);
+  --background-modifier-active-hover: hsla(var(--accent-h), 80%, 70%, 0.14);
+  --background-modifier-form-field: #0f0d17;
+
+  --text-normal: #dcd8ea;
+  --text-muted: #918ba8;
+  --text-faint: #5b566f;
+
+  --code-background: #110f1a;
+  --hr-color: #26223a;
+
+  --h1-color: #f1edff;
+  --h2-color: #d9cdff;
+  --h3-color: #c4b3fb;
+  --h4-color: #b19df5;
+  --h5-color: #9f8ae6;
+  --h6-color: #8d79d4;
+
+  --voidink-c-folder: #6b6290;
+  --voidink-c-folder-open: #a78bfa;
+  --voidink-c-file: #8a85a0;
+  --voidink-c-note: #a78bfa;
+}
+
 /* --------------------------------------------------------------------------
    3. Paleta — claro (o vazio ao meio-dia)
    -------------------------------------------------------------------------- */
@@ -173,41 +218,41 @@ body {
   --voidink-glow: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.25);
   --voidink-glow-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.10);
 
-  --background-primary: #fbfaff;
-  --background-primary-alt: #f3f1fa;
-  --background-secondary: #f1eff8;
-  --background-secondary-alt: #e9e6f3;
-  --background-modifier-border: #dedaea;
-  --background-modifier-border-hover: #cbc5de;
+  --background-primary: #fbfbfc;
+  --background-primary-alt: #f4f4f6;
+  --background-secondary: #f1f1f4;
+  --background-secondary-alt: #e9e9ee;
+  --background-modifier-border: #dfdee5;
+  --background-modifier-border-hover: #cdcbd6;
   --background-modifier-border-focus: hsl(var(--accent-h), 60%, 60%);
   --background-modifier-form-field: #ffffff;
-  --background-modifier-hover: hsla(var(--accent-h), 60%, 50%, 0.07);
-  --background-modifier-active-hover: hsla(var(--accent-h), 60%, 50%, 0.13);
+  --background-modifier-hover: hsla(var(--accent-h), 15%, 40%, 0.06);
+  --background-modifier-active-hover: hsla(var(--accent-h), 30%, 45%, 0.11);
 
-  --text-normal: #1f1b2e;
-  --text-muted: #625c78;
-  --text-faint: #9a95ad;
+  --text-normal: #1d1c22;
+  --text-muted: #605d6b;
+  --text-faint: #9a98a3;
   --text-selection: hsla(var(--accent-h), 70%, 60%, 0.22);
 
   --titlebar-background: var(--background-secondary-alt);
   --titlebar-background-focused: var(--background-secondary-alt);
   --ribbon-background: var(--background-secondary-alt);
   --tab-container-background: var(--background-secondary);
-  --code-background: #f0edf8;
+  --code-background: #f1f0f4;
   --blockquote-border-color: hsl(var(--accent-h), 60%, 60%);
-  --hr-color: #dcd6ec;
+  --hr-color: #dedce6;
 
-  --h1-color: #1a1430;
-  --h2-color: #2e2156;
-  --h3-color: #44308a;
-  --h4-color: #5a3fb0;
-  --h5-color: #6a4fc0;
-  --h6-color: #7a62c8;
+  --h1-color: #17161c;
+  --h2-color: #24222c;
+  --h3-color: #36324a;
+  --h4-color: #463e64;
+  --h5-color: #554978;
+  --h6-color: #64578a;
 
-  --voidink-c-folder: #8a80ad;
-  --voidink-c-folder-open: #6d4fd8;
-  --voidink-c-file: #7a7590;
-  --voidink-c-note: #6d4fd8;
+  --voidink-c-folder: #8b8896;
+  --voidink-c-folder-open: #5e5b6a;
+  --voidink-c-file: #7a7784;
+  --voidink-c-note: #6b6878;
   --voidink-c-draw: #c026d3;
   --voidink-c-canvas: #2563eb;
   --voidink-c-base: #0891b2;
@@ -221,6 +266,37 @@ body {
   --voidink-c-doc: #3b82f6;
   --voidink-c-archive: #64748b;
   --voidink-c-special: #7c3aed;
+}
+
+/* Modo violeta (opção) no claro */
+.theme-light.voidink-violet {
+  --background-primary: #fbfaff;
+  --background-primary-alt: #f3f1fa;
+  --background-secondary: #f1eff8;
+  --background-secondary-alt: #e9e6f3;
+  --background-modifier-border: #dedaea;
+  --background-modifier-border-hover: #cbc5de;
+  --background-modifier-hover: hsla(var(--accent-h), 60%, 50%, 0.07);
+  --background-modifier-active-hover: hsla(var(--accent-h), 60%, 50%, 0.13);
+
+  --text-normal: #1f1b2e;
+  --text-muted: #625c78;
+  --text-faint: #9a95ad;
+
+  --code-background: #f0edf8;
+  --hr-color: #dcd6ec;
+
+  --h1-color: #1a1430;
+  --h2-color: #2e2156;
+  --h3-color: #44308a;
+  --h4-color: #5a3fb0;
+  --h5-color: #6a4fc0;
+  --h6-color: #7a62c8;
+
+  --voidink-c-folder: #8a80ad;
+  --voidink-c-folder-open: #6d4fd8;
+  --voidink-c-file: #7a7590;
+  --voidink-c-note: #6d4fd8;
 }
 
 /* --------------------------------------------------------------------------
@@ -426,15 +502,25 @@ body {
 .nav-file-title {
   border-radius: 6px;
 }
+/* Cor do destaque do item ativo: a cor de destaque (padrão) ou
+   a cor do tipo do arquivo (modo violeta). Precisa ficar no
+   .nav-file-title para enxergar o --voidink-icon-color de cada tipo. */
+.nav-file-title {
+  --voidink-active-color: var(--interactive-accent);
+}
+body.voidink-violet .nav-file-title {
+  --voidink-active-color: var(--voidink-icon-color);
+}
+
 /* gradiente como background-image: o fundo nativo do Obsidian (hover)
-   continua por baixo sem apagar a cor do tipo */
+   continua por baixo sem apagar o destaque */
 .nav-file-title.is-active {
   color: var(--text-normal);
   background-color: transparent;
   background-image: linear-gradient(90deg,
-      color-mix(in srgb, var(--voidink-icon-color) 22%, transparent),
-      color-mix(in srgb, var(--voidink-icon-color) 4%, transparent));
-  box-shadow: inset 2px 0 0 var(--voidink-icon-color);
+      color-mix(in srgb, var(--voidink-active-color) 20%, transparent),
+      color-mix(in srgb, var(--voidink-active-color) 3%, transparent));
+  box-shadow: inset 2px 0 0 var(--voidink-active-color);
 }
 .nav-file-title.is-active .nav-file-title-content::before {
   filter: drop-shadow(0 0 4px var(--voidink-icon-color));
@@ -468,12 +554,12 @@ body.voidink-mono-icons .nav-files-container .nav-folder-title {
 .theme-dark .inline-title,
 .theme-dark .markdown-rendered h1,
 .theme-dark .HyperMD-header-1 {
-  text-shadow: 0 0 22px var(--voidink-glow);
+  text-shadow: var(--voidink-h1-glow);
   letter-spacing: -0.01em;
 }
 .theme-dark .markdown-rendered h2,
 .theme-dark .HyperMD-header-2 {
-  text-shadow: 0 0 16px var(--voidink-glow-soft);
+  text-shadow: var(--voidink-h2-glow);
 }
 
 /* Linha horizontal que some nas pontas */
