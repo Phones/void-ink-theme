@@ -15,6 +15,7 @@
 - Títulos com brilho suave, linha horizontal que some nas pontas e um pequeno **buraco negro** na aba vazia
 - Modo **escuro** e **claro**
 - Respeita a cor de destaque escolhida em Configurações → Aparência
+- Dois estilos de ícone: **Lucide** (traço fino, o padrão) ou **LazyVim** (os mesmos ícones do mini.icons, com o logo de cada linguagem)
 - Opções via [Style Settings](https://github.com/mgmeyers/obsidian-style-settings)
 
 ## Instalação
@@ -29,6 +30,7 @@
 ## Opções (Style Settings)
 | Opção | O que faz |
 |---|---|
+| Estilo dos ícones | Lucide (padrão) ou LazyVim (ícones do mini.icons/Nerd Fonts). As cores continuam as do tema |
 | Esconder etiquetas de extensão | Remove todas as etiquetas (`md`, `pdf`, `png`...) |
 | Esconder etiqueta "md" das notas | Mantém as etiquetas só nos arquivos que não são notas |
 | Ícones monocromáticos | Ícones e etiquetas na mesma cor neutra |
@@ -65,11 +67,13 @@ A prévia em `tools/preview/` imita o DOM do Obsidian para iterar rápido:
 python3 tools/preview/gen.py theme.css   # gera tools/preview/preview.html
 python3 tools/preview/shot.py            # gera screenshots/preview-full.png e screenshot.png (requer playwright)
 ```
+O estilo de ícones LazyVim é gerado por `tools/lazyvim/gen.py`, a partir da fonte Symbols Nerd Font (veja as instruções no próprio script).
 Para publicar uma versão: atualize `version` em `manifest.json` e `versions.json`, depois
 `git tag 1.0.0 && git push origin 1.0.0`. O workflow cria um release rascunho com `theme.css` e `manifest.json`.
 
 ## Créditos
-Ícones no estilo [Lucide](https://lucide.dev) (licença ISC).
+- Ícones no estilo [Lucide](https://lucide.dev) (licença ISC).
+- Estilo LazyVim: glifos de [Nerd Fonts](https://www.nerdfonts.com) (MIT), na mesma escolha do [mini.icons](https://github.com/nvim-mini/mini.icons) usado pelo [LazyVim](https://www.lazyvim.org). A maioria vem do [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache-2.0); CSV, YAML, shell e JSX vêm do [Seti UI](https://github.com/jesseweed/seti-ui) (MIT) e TSX do [Devicons](https://github.com/vorillaz/devicons) (MIT).
 
 ## Licença
 [GPL-3.0](LICENSE)

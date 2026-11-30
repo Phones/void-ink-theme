@@ -62,6 +62,12 @@ Ordem: cabeçalho → bloco `/* @settings */` (Style Settings, `id: void-ink`) �
 - Os tipos são detectados por `[data-path$=".ext" i]`. Uma extensão fora das listas fica com o ícone genérico (`file`), mas ainda ganha a etiqueta. As pastas especiais usam `[data-path="Nome" i], [data-path$="/Nome" i]`; nunca use `$="Nome"` sozinho, porque pegaria "MeusNome".
 - As regras de tipo têm a mesma especificidade (`:is()` herda a do argumento), então **a ordem importa**: `.excalidraw.md` vem depois de `.md` para vencer.
 
+**Estilo de ícones LazyVim (opção `voidink-icons-lazyvim`):**
+- Usa os mesmos glifos que o LazyVim mostra (mini.icons; pastas como o snacks explorer). As cores continuam as da paleta Frio, por escolha do usuário.
+- O bloco `body.voidink-icons-lazyvim` redefine as variáveis `--voidink-i-*` e, nas extensões com glifo próprio (logo da linguagem, png, jpg…), define `--voidink-icon` direto.
+- O bloco é **gerado** por `tools/lazyvim/gen.py` a partir da fonte Symbols Nerd Font; não edite à mão. Para mudar um glifo, edite o mapa no script, gere de novo e substitua o bloco no `theme.css`.
+- A pasta Arquivo/Archive usa `--voidink-i-folder-archive` (no Lucide é o mesmo ícone do compactado).
+
 **Etiquetas:**
 - Os arquivos não-md usam a `.nav-file-tag` nativa do Obsidian, restilizada.
 - As notas `.md` não têm etiqueta nativa. Ela é criada no `.nav-file-title[data-path$=".md" i]::after` com `content: var(--voidink-md-badge)` (o Excalidraw troca esse conteúdo para `"draw"`).
